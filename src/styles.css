@@ -1,0 +1,858 @@
+@import 'tailwindcss';
+
+:root {
+  /* ========================================================
+     1. CORE COLOR SYSTEM (Deep Forest Emerald & Soft Mint)
+     ======================================================== */
+  --bg-page: #F3F8F5;
+  --bg-section-alt: #EAF3EE;
+  --bg-card: #FFFFFF;
+  --emerald-950: #042F23;
+  --emerald-900: #064030;
+  --emerald-700: #0D6E52;
+  --emerald-500: #159E70;
+  --emerald-100: #E2F1EA;
+  --text-heading: #0F2920;
+  --text-body: #42544D;
+  --text-muted: #6B7F77;
+  --border-subtle: #D1E3DA;
+
+  /* Universal Yellow Hover Tokens */
+  --hover-yellow: #F59E0B;
+  --hover-yellow-glow: rgba(245, 158, 11, 0.25);
+  --hover-yellow-soft: #FEF3C7;
+  --hover-yellow-dark: #D97706;
+
+  /* Timeline & Accent mappings */
+  --timeline-line: #B8D6C7;
+  --card-shadow-hover: 0 14px 28px -8px var(--hover-yellow-glow);
+  --hero-shadow: 0 20px 40px -15px rgba(4, 47, 35, 0.35);
+
+  /* Hero Gradients & Accents */
+  --hero-gradient: linear-gradient(135deg, #042F23 0%, #064030 45%, #0D6E52 100%);
+  --hero-border: 1px solid rgba(255, 255, 255, 0.12);
+  --hero-notch-bg: #0D6E52;
+  --hero-notch-hover: var(--hover-yellow);
+  --hero-disc-bg: radial-gradient(circle at 40% 35%, #064030 0%, #042F23 100%);
+
+  /* Button Tokens */
+  --btn-primary-bg: #159E70;
+  --btn-primary-hover: var(--hover-yellow);
+  --btn-primary-text: #FFFFFF;
+
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-hover: var(--hover-yellow-soft);
+  --btn-secondary-text: #064030;
+  --btn-secondary-border: #D1E3DA;
+
+  /* Card and Badge Tokens */
+  --card-corner-border: #064030;
+  --card-corner-hover: var(--hover-yellow);
+  --icon-badge-bg: #064030;
+  --icon-badge-text: #FFFFFF;
+
+  --pill-bg: #E2F1EA;
+  --pill-text: #064030;
+  --pill-border: rgba(6, 64, 48, 0.15);
+
+  --footer-bg: #042F23;
+  --footer-text: #E2F1EA;
+  --footer-muted: #A7C4B8;
+
+  --cursor-dot: #159E70;
+  --cursor-ring: #064030;
+}
+
+[data-theme="dark"],
+.dark {
+  /* ========================================================
+     DARK MODE TOKENS (Deep Forest Emerald & Obsidian)
+     ======================================================== */
+  --bg-page: #031A14;
+  --bg-section-alt: #05241C;
+  --bg-card: #083328;
+  --border-subtle: #124D3E;
+  --text-heading: #ECFDF5;
+  --text-body: #A7C4B8;
+  --text-muted: #6E9685;
+
+  /* Keep #159E70 as vibrant emerald accent */
+  --emerald-500: #159E70;
+  --emerald-100: #0C4334;
+
+  /* Universal Yellow Hover Tokens (Dark Mode) */
+  --hover-yellow: #FACC15;
+  --hover-yellow-glow: rgba(250, 204, 21, 0.3);
+  --hover-yellow-soft: rgba(250, 204, 21, 0.12);
+  --hover-yellow-dark: #EAB308;
+
+  --timeline-line: #124D3E;
+  --card-shadow-hover: 0 14px 28px -8px var(--hover-yellow-glow);
+  --hero-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+
+  --hero-gradient: linear-gradient(135deg, #02110D 0%, #031F17 45%, #083D2F 100%);
+  --hero-border: 1px solid rgba(255, 255, 255, 0.08);
+  --hero-notch-bg: #083D2F;
+  --hero-notch-hover: var(--hover-yellow);
+  --hero-disc-bg: radial-gradient(circle at 40% 35%, #0A4736 0%, #010B08 100%);
+
+  --btn-primary-bg: #159E70;
+  --btn-primary-hover: var(--hover-yellow);
+  --btn-primary-text: #FFFFFF;
+
+  --btn-secondary-bg: #083328;
+  --btn-secondary-hover: rgba(250, 204, 21, 0.15);
+  --btn-secondary-text: #ECFDF5;
+  --btn-secondary-border: #124D3E;
+
+  --card-corner-border: #159E70;
+  --card-corner-hover: var(--hover-yellow);
+  --icon-badge-bg: #159E70;
+  --icon-badge-text: #031A14;
+
+  --pill-bg: #0C4334;
+  --pill-text: #ECFDF5;
+  --pill-border: rgba(21, 158, 112, 0.3);
+
+  --footer-bg: #02110D;
+  --footer-text: #ECFDF5;
+  --footer-muted: #A7C4B8;
+
+  --cursor-dot: #34D399;
+  --cursor-ring: #159E70;
+}
+
+@theme {
+  --color-bg-page: var(--bg-page);
+  --color-bg-section-alt: var(--bg-section-alt);
+  --color-bg-card: var(--bg-card);
+  --color-emerald-950: var(--emerald-950);
+  --color-emerald-900: var(--emerald-900);
+  --color-emerald-700: var(--emerald-700);
+  --color-emerald-500: var(--emerald-500);
+  --color-emerald-100: var(--emerald-100);
+  --color-text-heading: var(--text-heading);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-outfit: 'Outfit', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ========================================================
+   BASE BODY & SMOOTH TRANSITIONS (200ms ease)
+   ======================================================== */
+body {
+  font-family: var(--font-inter);
+  color: var(--text-body);
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Common Section Layout Rules */
+.section-main {
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.section-alt {
+  background-color: var(--bg-section-alt);
+  color: var(--text-body);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.section-heading {
+  color: var(--text-heading);
+  transition: color 200ms ease;
+}
+
+.section-divider {
+  background-color: var(--border-subtle);
+  transition: background-color 200ms ease;
+}
+
+.section-body {
+  color: var(--text-body);
+  transition: color 200ms ease;
+}
+
+.section-muted {
+  color: var(--text-muted);
+  transition: color 200ms ease;
+}
+
+/* ========================================================
+   NAVIGATION & GLOBAL LINK HOVER (Yellow Accent)
+   ======================================================== */
+.nav-link {
+  transition: color 200ms ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--hover-yellow) !important;
+}
+
+#theme-toggle-nav:hover,
+#theme-toggle-mobile-icon:hover,
+#theme-toggle-mobile:hover,
+.hamburger:hover {
+  border-color: var(--hover-yellow) !important;
+}
+
+#theme-toggle-nav:hover .theme-icon,
+#theme-toggle-mobile-icon:hover .theme-icon,
+#theme-toggle-mobile:hover .theme-icon {
+  color: var(--hover-yellow) !important;
+}
+
+/* ========================================================
+   HERO SECTION CARD
+   ======================================================== */
+.hero-island {
+  background: var(--hero-gradient);
+  border: var(--hero-border);
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: var(--hero-shadow);
+  position: relative;
+  transition: background 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+@media (min-width: 768px) {
+  .hero-island {
+    border-bottom-left-radius: 54px;
+    border-bottom-right-radius: 54px;
+  }
+}
+
+/* Center Downward Tab / Notch */
+.hero-notch {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 26px;
+  background: var(--hero-notch-bg);
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 14px rgba(4, 47, 35, 0.35);
+  cursor: pointer;
+  transition: all 200ms ease;
+  z-index: 20;
+}
+
+.hero-notch:hover {
+  background: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: translateX(-50%) translateY(2px);
+  box-shadow: 0 8px 18px var(--hover-yellow-glow);
+}
+
+/* Hero Profile Portrait */
+.profile-disc {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: var(--hero-disc-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 36px rgba(4, 47, 35, 0.5);
+  transition: background 200ms ease;
+}
+
+@media (min-width: 768px) {
+  .profile-disc {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile-disc {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+.profile-image-hero {
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 3px solid #159E70;
+  box-shadow: 0 0 0 6px rgba(21, 158, 112, 0.2);
+  filter: contrast(1.05) saturate(1.08);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.profile-disc:hover .profile-image-hero {
+  transform: scale(1.02);
+  border-color: var(--hover-yellow);
+  box-shadow: 0 0 0 8px var(--hover-yellow-glow);
+}
+
+/* ========================================================
+   HERO BUTTONS (Yellow Hover Effect)
+   ======================================================== */
+.btn-hero-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.875rem 2rem;
+  transition: all 200ms ease;
+  box-shadow: 0 10px 20px -5px rgba(21, 158, 112, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.btn-hero-primary:hover {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -5px rgba(245, 158, 11, 0.55);
+}
+
+.btn-hero-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  font-weight: 700;
+  border-radius: 0.75rem;
+  padding: 0.875rem 2rem;
+  border: 1px solid var(--btn-secondary-border);
+  transition: all 200ms ease;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.btn-hero-secondary:hover {
+  background-color: var(--hover-yellow-soft);
+  border-color: var(--hover-yellow);
+  color: #92400E;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -4px var(--hover-yellow-glow);
+}
+
+[data-theme="dark"] .btn-hero-secondary:hover,
+.dark .btn-hero-secondary:hover {
+  background-color: rgba(250, 204, 21, 0.15);
+  border-color: var(--hover-yellow);
+  color: var(--hover-yellow);
+}
+
+/* ========================================================
+   CARDS: "ABOUT ME" & "WHAT I DO" (Yellow Hover Effect)
+   ======================================================== */
+.feature-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  transition: all 200ms ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.feature-card:hover {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.feature-card:hover .card-icon-dark {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+/* Signature "What I DO" Card Frame */
+.card-frame {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 1.375rem;
+  padding: 2.25rem 1.85rem;
+  border: 1px solid var(--border-subtle);
+  transition: all 200ms ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-frame:hover {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+/* Top-right corner accent */
+.card-frame::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 48%;
+  height: 48%;
+  border-top: 5px solid var(--card-corner-border);
+  border-right: 5px solid var(--card-corner-border);
+  border-top-right-radius: 26px;
+  pointer-events: none;
+  transition: border-color 200ms ease;
+}
+
+/* Bottom-left corner accent */
+.card-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 48%;
+  height: 48%;
+  border-bottom: 5px solid var(--card-corner-border);
+  border-left: 5px solid var(--card-corner-border);
+  border-bottom-left-radius: 26px;
+  pointer-events: none;
+  transition: border-color 200ms ease;
+}
+
+.card-frame:hover::before,
+.card-frame:hover::after {
+  border-color: var(--hover-yellow);
+}
+
+.card-frame:hover .card-icon-dark {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.card-icon-dark {
+  background-color: var(--icon-badge-bg);
+  color: var(--icon-badge-text);
+  transition: all 200ms ease;
+}
+
+/* ========================================================
+   FEATURED PROJECTS SECTION (Yellow Hover Effect)
+   ======================================================== */
+.project-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 200ms ease;
+}
+
+.project-card:hover {
+  border-color: var(--hover-yellow) !important;
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.project-card:hover .card-icon-dark {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.project-card:hover h3,
+.project-card:hover .section-heading {
+  color: var(--hover-yellow) !important;
+}
+
+.project-card a:hover {
+  color: var(--hover-yellow) !important;
+}
+
+/* Center / Featured Card default highlight */
+.project-card-featured {
+  border: 1.5px solid #159E70 !important;
+}
+
+/* Tech-Stack Pills */
+.tech-pill {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  border: 1px solid var(--pill-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.8rem;
+  border-radius: 9999px;
+  display: inline-block;
+  transition: all 200ms ease;
+}
+
+.tech-pill:hover {
+  border-color: var(--hover-yellow);
+  color: #B45309;
+  background-color: var(--hover-yellow-soft);
+}
+
+[data-theme="dark"] .tech-pill:hover,
+.dark .tech-pill:hover {
+  color: var(--hover-yellow);
+  background-color: rgba(250, 204, 21, 0.15);
+}
+
+/* ========================================================
+   ACADEMIC JOURNEY TIMELINE (Yellow Hover Effect)
+   ======================================================== */
+.timeline-wrapper {
+  position: relative;
+}
+
+.timeline-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 2px;
+  background-color: var(--timeline-line);
+  transition: background-color 200ms ease;
+}
+
+@media (min-width: 768px) {
+  .timeline-wrapper::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-dot {
+  background-color: #159E70;
+  box-shadow: 0 0 0 5px var(--pill-bg);
+  transition: all 200ms ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background-color: var(--hover-yellow);
+  box-shadow: 0 0 0 6px var(--hover-yellow-glow);
+}
+
+.timeline-year-badge {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-block;
+  border: 1px solid var(--pill-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 200ms ease;
+}
+
+.timeline-item:hover .timeline-year-badge {
+  border-color: var(--hover-yellow);
+  color: #B45309;
+  background-color: var(--hover-yellow-soft);
+}
+
+[data-theme="dark"] .timeline-item:hover .timeline-year-badge,
+.dark .timeline-item:hover .timeline-year-badge {
+  color: var(--hover-yellow);
+  background-color: rgba(250, 204, 21, 0.15);
+}
+
+.timeline-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 200ms ease;
+}
+
+.timeline-card:hover {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.timeline-item:hover .timeline-card {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.timeline-item:hover h3 {
+  color: var(--hover-yellow);
+}
+
+.timeline-item:hover i.fa-university,
+.timeline-item:hover i.fa-school {
+  color: var(--hover-yellow) !important;
+}
+
+/* ========================================================
+   TECHNICAL SKILLS & CONTACT SECTIONS (Yellow Hover Effect)
+   ======================================================== */
+.skill-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  transition: all 200ms ease;
+}
+
+.skill-card:hover {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.skill-card:hover .card-icon-dark {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.skill-card:hover h3 {
+  color: var(--hover-yellow);
+}
+
+.skill-item-row {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  transition: all 200ms ease;
+}
+
+.skill-item-row:hover {
+  border-color: var(--hover-yellow);
+  background-color: var(--hover-yellow-soft);
+}
+
+[data-theme="dark"] .skill-item-row:hover,
+.dark .skill-item-row:hover {
+  background-color: rgba(250, 204, 21, 0.1);
+  border-color: var(--hover-yellow);
+}
+
+.contact-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  transition: all 200ms ease;
+}
+
+.contact-card:hover {
+  border-color: var(--hover-yellow);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.contact-card:hover .card-icon-dark {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.contact-card:hover h4 {
+  color: var(--hover-yellow);
+}
+
+.contact-card a:not(.btn-resume):not(.btn-resume-outline):hover {
+  color: var(--hover-yellow) !important;
+}
+
+.social-icon-btn {
+  transition: all 200ms ease;
+}
+
+.social-icon-btn:hover {
+  border-color: var(--hover-yellow) !important;
+  color: var(--hover-yellow) !important;
+  box-shadow: 0 8px 20px var(--hover-yellow-glow) !important;
+  transform: translateY(-4px) scale(1.06);
+}
+
+.btn-resume {
+  background-color: #159E70;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: all 200ms ease;
+  box-shadow: 0 6px 14px -3px rgba(21, 158, 112, 0.4);
+}
+
+.btn-resume:hover {
+  background-color: var(--hover-yellow);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -3px rgba(245, 158, 11, 0.5);
+}
+
+.btn-resume-outline {
+  background-color: transparent;
+  color: var(--emerald-700);
+  border: 1.5px solid var(--border-subtle);
+  font-weight: 600;
+  transition: all 200ms ease;
+}
+
+[data-theme="dark"] .btn-resume-outline,
+.dark .btn-resume-outline {
+  color: var(--text-heading);
+  border-color: var(--border-subtle);
+}
+
+.btn-resume-outline:hover {
+  border-color: var(--hover-yellow);
+  background-color: var(--hover-yellow-soft);
+  color: var(--hover-yellow-dark);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-resume-outline:hover,
+.dark .btn-resume-outline:hover {
+  color: var(--hover-yellow);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Floating Theme Button */
+.theme-float-btn {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  color: #159E70;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transition: all 200ms ease;
+}
+
+.theme-float-btn:hover {
+  transform: scale(1.08) rotate(12deg);
+  border-color: var(--hover-yellow);
+  color: var(--hover-yellow);
+  box-shadow: 0 12px 35px var(--hover-yellow-glow);
+}
+
+/* Mobile Navigation Active State */
+.nav-menu.active {
+  display: flex !important;
+}
+
+.hamburger.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Animations */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  background-color: var(--hover-yellow);
+  animation: blink 0.7s infinite;
+  margin-left: 2px;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background-color: var(--cursor-dot);
+  border-radius: 50%;
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, background-color 200ms ease;
+}
+
+.cursor-follower {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--cursor-ring);
+  border-radius: 50%;
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 200ms ease, height 200ms ease, border-color 200ms ease;
+}
+
+body:hover .cursor,
+body:hover .cursor-follower {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .cursor, .cursor-follower {
+    display: none !important;
+  }
+}
+
+/* Section Fade-in Utilities */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
